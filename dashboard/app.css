@@ -1,0 +1,128 @@
+/* Token Radar — dark navy board, warm amber accent. One palette throughout. */
+:root {
+  --bg: #0b1220;
+  --panel: #111c2e;
+  --panel-2: #16233a;
+  --line: #22314a;
+  --ink: #e8edf5;
+  --muted: #93a1b5;
+  --amber: #f5a524;
+  --amber-soft: #ffd166;
+  --green: #34d399;
+  --red: #f87171;
+  --pill: #1d2f4d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.top {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #101b30, var(--bg));
+}
+.brand { display: flex; gap: 14px; align-items: flex-start; max-width: 1180px; margin: 0 auto; }
+.radar-dot {
+  flex: none; width: 18px; height: 18px; margin-top: 8px; border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 5px rgba(245, 165, 36, .22), 0 0 0 11px rgba(245, 165, 36, .08);
+}
+h1 { margin: 0; font-size: 30px; letter-spacing: .2px; color: var(--amber-soft); }
+.tagline { margin: 4px 0 0; color: var(--muted); max-width: 720px; }
+.stats {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  max-width: 1180px; margin: 20px auto 0; padding: 0;
+}
+.stats div {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 10px 14px; min-width: 140px;
+}
+.stats dt { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.stats dd { margin: 2px 0 0; font-size: 20px; font-weight: 700; color: var(--amber-soft); }
+main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 32px; }
+.method {
+  background: var(--panel); border: 1px solid var(--line);
+  border-left: 4px solid var(--amber); border-radius: 10px; padding: 16px 18px;
+}
+.method h2, .detail h2 { margin: 0 0 6px; font-size: 17px; }
+.method p { margin: 0; color: #c6d0de; }
+.controls {
+  display: flex; flex-wrap: wrap; gap: 12px; align-items: end;
+  margin: 18px 0; padding: 14px 16px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+}
+.controls label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.controls input, .controls select {
+  background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; font: inherit; text-transform: none; letter-spacing: normal;
+}
+.controls input { width: 240px; }
+.controls select { max-width: 220px; }
+.controls input:focus, .controls select:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+.controls button, .detail-head button {
+  background: var(--amber); color: #1a1200; border: 0; border-radius: 8px;
+  padding: 9px 14px; font: inherit; font-weight: 700; cursor: pointer;
+}
+.controls button:hover, .detail-head button:hover { background: var(--amber-soft); }
+.count { margin: 0 0 0 auto; color: var(--muted); font-size: 13px; align-self: center; }
+.detail {
+  background: var(--panel-2); border: 1px solid var(--amber);
+  border-radius: 12px; padding: 18px 20px; margin: 0 0 18px;
+}
+.detail-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.detail-head h2 { color: var(--amber-soft); font-size: 22px; }
+.detail h3 { margin: 18px 0 6px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--amber); }
+.detail p { margin: 4px 0; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+.kv div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+.kv dt { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.kv dd { margin: 2px 0 0; font-weight: 700; }
+.formula {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 14px; font-variant-numeric: tabular-nums;
+}
+.formula code { color: var(--amber-soft); }
+.detail ol { margin: 6px 0 0; padding-left: 22px; }
+.detail li { margin: 6px 0; }
+.board-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+thead th {
+  text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--muted); padding: 12px 10px; border-bottom: 2px solid var(--line);
+  position: sticky; top: 0; background: var(--panel); white-space: nowrap;
+}
+thead th button {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  color: inherit; font: inherit; text-transform: inherit; letter-spacing: inherit;
+}
+thead th button:hover, thead th button[aria-sort] { color: var(--amber-soft); }
+tbody td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--panel-2); }
+tbody tr:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
+thead th button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 4px; }
+tbody tr.selected { background: #2a2113; outline: 1px solid var(--amber); outline-offset: -1px; }
+td.rank, td.num { text-align: right; white-space: nowrap; }
+td.rank { font-weight: 700; color: var(--amber-soft); }
+td.name b { display: block; }
+td.name span { font-size: 12px; color: var(--muted); }
+.pill {
+  display: inline-block; background: var(--pill); border: 1px solid var(--line);
+  border-radius: 999px; padding: 2px 9px; margin: 1px 2px 1px 0;
+  font-size: 12px; white-space: nowrap;
+}
+.pill.cat { background: #3a2a10; border-color: var(--amber); color: var(--amber-soft); }
+.up { color: var(--green); }
+.down { color: var(--red); }
+.flat { color: var(--muted); }
+.hint { padding: 10px 14px; margin: 0; color: var(--muted); font-size: 13px; }
+.empty { text-align: center; color: var(--muted); padding: 28px 10px; }
+footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 28px; color: var(--muted); font-size: 13px; }
+@media (max-width: 720px) {
+  .controls input { width: 100%; }
+  .count { margin-left: 0; }
+  h1 { font-size: 24px; }
+}

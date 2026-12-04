@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — Pre-token Launch Board</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="radar-dot" aria-hidden="true"></span>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="tagline">Protocols that record no token yet, ranked by what a token would be worth if their record stayed as it is.</p>
+    </div>
+  </div>
+  <dl class="stats" id="stats">
+    <div><dt>Board rows</dt><dd id="stat-rows">—</dd></div>
+    <div><dt>Watchlist covered</dt><dd id="stat-watch">—</dd></div>
+    <div><dt>Below-floor finds</dt><dd id="stat-below">—</dd></div>
+    <div><dt>Token already trading — excluded</dt><dd id="stat-excluded">—</dd></div>
+    <div><dt>Snapshot date</dt><dd id="stat-asof">—</dd></div>
+  </dl>
+</header>
+
+<main>
+  <section class="method" aria-label="How the value is scored">
+    <h2>How the value is scored</h2>
+    <p>Implied value = TVL × category base × growth factor × age factor. The category base is a multiple of TVL set by what the business is (fee-earning lending and RWA score above 1.0, thin-margin bridges and wrappers below it); the growth factor is 1 plus the 7-day TVL change, clamped between −30% and +50%; the age factor adds up to +40% for up to three years tracked with no token. Every input comes from the snapshot itself — TVL, 7-day change, listing date and category — never from a list of names. Protocols whose token already trades (144 of them) are kept off this board entirely, so every row here is still to come.</p>
+  </section>
+
+  <section class="controls" aria-label="Filter the board">
+    <label>Search
+      <input id="q" type="search" placeholder="Name or slug…" autocomplete="off">
+    </label>
+    <label>Chain
+      <select id="chain"><option value="">All chains</option></select>
+    </label>
+    <label>Category
+      <select id="category"><option value="">All categories</option></select>
+    </label>
+    <button id="reset" type="button">Reset</button>
+    <p class="count" id="count" role="status"></p>
+  </section>
+
+  <section class="detail" id="detail" aria-label="Protocol detail" hidden>
+    <div class="detail-head">
+      <h2 id="detail-name"></h2>
+      <button id="detail-close" type="button">Close ×</button>
+    </div>
+    <div id="detail-body"></div>
+  </section>
+
+  <section class="board-wrap" aria-label="Ranked board">
+    <table id="board">
+      <thead>
+        <tr>
+          <th><button type="button" data-sort="rank">Rank</button></th>
+          <th><button type="button" data-sort="name">Protocol</button></th>
+          <th><button type="button" data-sort="category">Category</button></th>
+          <th>Chains</th>
+          <th><button type="button" data-sort="tvl_usd">TVL</button></th>
+          <th><button type="button" data-sort="change_7d">7d</button></th>
+          <th><button type="button" data-sort="implied_value_usd">Implied value</button></th>
+          <th>Listed</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="hint">Click a column header to sort. Click any row to open its detail view and farm plan.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Token Radar — a make.fun bounty entry. Data: snapshot as of <span id="foot-asof">—</span>; floor $50,000,000. Implied values are this entry&rsquo;s own claim, not a prediction that a token will be issued or when.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
